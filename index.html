@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #ff69b4;
+    --bg1: #ff9a9e;
+    --bg2: #fad0c4;
+    --glass: rgba(255, 255, 255, 0.2);
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(45deg, var(--bg1), var(--bg2));
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+    transition: 1s;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.dark-mode {
+    --bg1: #0f0c29;
+    --bg2: #302b63;
+    --glass: rgba(0, 0, 0, 0.3);
+}
+
+.container {
+    background: var(--glass);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    padding: 30px;
+    border-radius: 40px;
+    text-align: center;
+    width: 85%;
+    max-width: 420px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.3);
+    z-index: 10;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.2rem;
+    margin: 5px 0;
+    text-shadow: 2px 2px 15px rgba(255,105,180,0.5);
+}
+
+/* Image 3D Tilt */
+.img-wrap {
+    position: relative;
+    display: inline-block;
+    transition: transform 0.5s ease;
+}
+.img-wrap:hover {
+    transform: rotateY(15deg) rotateX(10deg);
+}
+
+.anime-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: floatImg 4s infinite ease-in-out;
+}
+
+@keyframes floatImg {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.message {
+    min-height: 70px;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 15px 0;
+    font-weight: 300;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.button {
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: white;
+    color: var(--primary);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-size: 0.85rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.button:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.05) translateY(-5px);
+}
+
+.full-width { grid-column: span 2; }
+
+/* Visualizer Bars */
+.visualizer {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    height: 20px;
+    margin-bottom: 10px;
+    opacity: 0;
+    transition: 0.5s;
+}
+.playing .visualizer { opacity: 1; }
+.bar {
+    width: 4px;
+    background: white;
+    border-radius: 2px;
+    animation: bounce 0.5s ease infinite alternate;
+}
+
+@keyframes bounce {
+    from { height: 4px; }
+    to { height: 20px; }
+}
+
+/* Secret Note Bubble */
+#note-bubble {
+    position: absolute;
+    background: white;
+    color: var(--primary);
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    transition: 0.5s;
+    white-space: nowrap;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+#note-bubble.active { transform: translateX(-50%) scale(1); bottom: 10px; }
+
+/* Global Sparkle Styles */
+.sparkle-tap {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 20px;
+    animation: flyOut 0.8s ease-out forwards;
+}
+@keyframes flyOut {
+    to { transform: translate(var(--x), var(--y)); opacity: 0; }
+}
+
+.ctrl { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; }
+</style>
+</head>
+
+<body onclick="spawnSparkle(event)">
+
+<div class="container" id="card">
+    <div class="visualizer" id="viz">
+        <div class="bar" style="animation-delay: 0.1s"></div>
+        <div class="bar" style="animation-delay: 0.3s"></div>
+        <div class="bar" style="animation-delay: 0.2s"></div>
+        <div class="bar" style="animation-delay: 0.4s"></div>
+        <div class="bar" style="animation-delay: 0.1s"></div>
+    </div>
+
+    <div class="img-wrap">
+        <img src="sti.jpg" class="anime-img" id="mainPic">
+        <div id="note-bubble">I love you! ❤️</div>
+    </div>
+
+    <h1>Happy Birthday 💕</h1>
+    <div class="message" id="typeText"></div>
+
+    <div class="button-grid">
+        <button class="button" onclick="celebrate()">Surprise 🎉</button>
+        <button class="button" onclick="checkLove()">Love Meter 💖</button>
+        <button class="button" onclick="showLetter()">Secret Letter 💌</button>
+        <button class="button" onclick="getDailyNote()">Daily Note 📝</button>
+        <button class="button full-width" onclick="toggleTheme()">Change Mood 🌙</button>
+    </div>
+</div>
+
+<div class="ctrl">
+    <button class="button" onclick="toggleMusic()" id="musicBtn" style="border-radius: 50%; width: 50px; height: 50px;">🎵</button>
+</div>
+
+<div class="popup" id="popup" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0); background: white; color: #333; padding: 30px; border-radius: 25px; width: 280px; text-align: center; transition: 0.4s; z-index: 100;">
+    <h2 style="font-family:'Dancing Script'; color:var(--primary);">A Little Secret... 💗</h2>
+    <p>Every second spent with you is my favorite second. Thank you for being you!</p>
+    <button class="button" onclick="closeLetter()" style="border: 1px solid var(--primary);">Close</button>
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<script>
+// 1. Typewriter with multiple phases
+const text = "To the most beautiful girl in my universe 🌸 You are my peace, my chaos, and my favorite notification. Happy Birthday, My Love!";
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typeText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+window.onload = typeWriter;
+
+// 2. Interactive Note Generator
+const notes = [
+    "You are my favorite person! ❤️",
+    "You look stunning today! ✨",
+    "I'm so proud of you 🌸",
+    "Can't wait to see you! 🥰",
+    "You are my sunshine ☀️"
+];
+function getDailyNote() {
+    const bubble = document.getElementById("note-bubble");
+    bubble.innerText = notes[Math.floor(Math.random() * notes.length)];
+    bubble.classList.add("active");
+    setTimeout(() => bubble.classList.remove("active"), 3000);
+}
+
+// 3. Sparkle on Tap
+function spawnSparkle(e) {
+    for(let i=0; i<5; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle-tap";
+        s.innerHTML = "✨";
+        s.style.left = e.clientX + "px";
+        s.style.top = e.clientY + "px";
+        s.style.setProperty('--x', (Math.random()*100 - 50) + "px");
+        s.style.setProperty('--y', (Math.random()*100 - 50) + "px");
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 800);
+    }
+}
+
+// 4. Music Logic & Visualizer
+function toggleMusic() {
+    const music = document.getElementById("music");
+    const btn = document.getElementById("musicBtn");
+    const viz = document.getElementById("card");
+    if (music.paused) {
+        music.play();
+        btn.innerText = "⏸️";
+        viz.classList.add("playing");
+    } else {
+        music.pause();
+        btn.innerText = "🎵";
+        viz.classList.remove("playing");
+    }
+}
+
+// 5. Celebration & Utilities
+function celebrate() {
+    confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+}
+
+function checkLove() {
+    confetti({ particleCount: 50, spread: 40 });
+    alert("Love Meter: 1,000,000% 💖");
+}
+
+function showLetter() { document.getElementById("popup").style.transform = "translate(-50%,-50%) scale(1)"; }
+function closeLetter() { document.getElementById("popup").style.transform = "translate(-50%,-50%) scale(0)"; }
+function toggleTheme() { document.body.classList.toggle("dark-mode"); }
+
+// Background Floating Hearts
+setInterval(() => {
+    const s = document.createElement("div");
+    s.innerHTML = "❤️";
+    s.style.position = "absolute";
+    s.style.left = Math.random()*100 + "vw";
+    s.style.bottom = "-20px";
+    s.style.opacity = Math.random();
+    s.style.transition = "4s linear";
+    s.style.pointerEvents = "none";
+    document.body.appendChild(s);
+    setTimeout(() => {
+        s.style.transform = "translateY(-110vh) rotate(360deg)";
+    }, 100);
+    setTimeout(() => s.remove(), 4000);
+}, 500);
+</script>
+
+</body>
+</html>
